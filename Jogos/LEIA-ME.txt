@@ -1,0 +1,7 @@
+Coloque seus jogos de Xbox 360 nesta pasta, um por pasta:
+
+  Jogos/Red Dead Redemption/default.xex
+  Jogos/Forza Horizon.iso
+  Jogos/Content/4D5307E6/00007000/...  (formato GOD)
+
+Depois abra a SuperDash 360 e aperte F5 para recarregar a biblioteca.

@@ -1,0 +1,7 @@
+Coloque suas ROMs na pasta de cada sistema:
+  ROMs/PS2   (.iso .chd .cso)
+  ROMs/PS1   (.bin/.cue .chd .iso .pbp)
+  ROMs/SNES  (.sfc .smc .zip)
+  ROMs/WII   (.iso .wbfs .rvz)
+  ROMs/N64   (.z64 .n64 .v64 .zip)
+Depois aperte F5 na dash para recarregar.

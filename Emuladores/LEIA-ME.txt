@@ -1,0 +1,8 @@
+Coloque o programa de cada emulador na pasta do sistema:
+  Emuladores/PS2   -> PCSX2
+  Emuladores/PS1   -> DuckStation
+  Emuladores/SNES  -> Snes9x
+  Emuladores/WII   -> Dolphin
+  Emuladores/N64   -> Project64
+A dash acha o .exe sozinha e abre a ROM nele.
+Os emuladores sao projetos separados e gratuitos; baixe do site oficial de cada um.
