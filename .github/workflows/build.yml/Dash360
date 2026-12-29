@@ -1,0 +1,32 @@
+name: Compilar SuperDash 360
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar o programa pronto
+        shell: pwsh
+        run: |
+          cmake -S . -B build -A x64
+          cmake --build build --config Release
+          New-Item -ItemType Directory -Force SuperDash360-pronto/fundos | Out-Null
+          Get-ChildItem fundos-b64/*.b64 | ForEach-Object {
+            $nome = $_.Name -replace '\.b64$',''
+            [IO.File]::WriteAllBytes("SuperDash360-pronto/fundos/$nome",
+              [Convert]::FromBase64String((Get-Content $_.FullName -Raw)))
+          }
+          Copy-Item build/Release/SuperDash360.exe SuperDash360-pronto/
+          Copy-Item -Recurse Jogos, ROMs, Emuladores SuperDash360-pronto/
+          Compress-Archive -Path SuperDash360-pronto -DestinationPath SuperDash360-pronto.zip -Force
+      - name: Publicar versao pronta
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: SuperDash 360 pronto
+          files: SuperDash360-pronto.zip
